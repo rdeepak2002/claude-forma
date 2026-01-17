@@ -64,6 +64,9 @@ pub struct CommentResponse {
 /// Response data from the user interface
 #[derive(Debug, Clone, Serialize, Default)]
 pub struct ResponseData {
+    /// Whether the plan was approved (for plan_editor)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub approved: Option<bool>,
     /// Edited plan content (for plan_editor)
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edited_content: Option<String>,

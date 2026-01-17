@@ -46,6 +46,8 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
         .btn:hover {{ transform: translateY(-1px); }}
         .btn-primary {{ background: white; color: #667eea; }}
         .btn-secondary {{ background: rgba(255,255,255,0.2); color: white; }}
+        .btn-approve {{ background: #10b981; color: white; }}
+        .btn-approve:hover {{ background: #059669; }}
 
         .main {{
             flex: 1;
@@ -244,6 +246,7 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
         <div class="header-actions">
             <button class="btn btn-secondary" onclick="handleCancel()">Cancel</button>
             <button class="btn btn-primary" onclick="handleSubmit()">Submit Feedback</button>
+            <button class="btn btn-approve" onclick="handleApprove()">✓ Approve Plan</button>
         </div>
     </div>
 
@@ -480,6 +483,30 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
                 document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-size:18px;color:#666;background:#f5f5f5;">Cancelled. You can close this tab.</div>';
             }} catch (e) {{
                 console.error('Cancel error:', e);
+            }}
+        }}
+
+        async function handleApprove() {{
+            const responseData = {{
+                approved: true,
+                edited_content: planContent.innerText,
+                comments: comments.map(c => ({{
+                    ...c,
+                    is_new: !originalCommentIds.has(c.id)
+                }}))
+            }};
+
+            try {{
+                await fetch('/submit', {{
+                    method: 'POST',
+                    headers: {{ 'Content-Type': 'application/json' }},
+                    body: JSON.stringify(responseData)
+                }});
+                window.close();
+                document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-size:18px;color:#666;background:#f5f5f5;">✓ Plan approved! You can close this tab.</div>';
+            }} catch (e) {{
+                console.error('Approve error:', e);
+                alert('Failed to approve. Please try again.');
             }}
         }}
 

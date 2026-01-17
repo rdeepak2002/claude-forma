@@ -15,6 +15,7 @@ use tokio::time::{timeout, Duration};
 #[derive(Deserialize)]
 pub struct SubmitData {
     // For plan editor
+    approved: Option<bool>,
     edited_content: Option<String>,
     comments: Option<Vec<CommentResponseInput>>,
     // For custom HTML
@@ -56,6 +57,7 @@ async fn submit(
 
     // Build response data
     let response_data = ResponseData {
+        approved: data.approved,
         edited_content: data.edited_content,
         comments: data.comments.map(|comments| {
             comments
