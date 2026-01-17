@@ -193,6 +193,24 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
             z-index: 1001;
             display: none;
         }}
+        .popup-close {{
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: #f0f0f0;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }}
+        .popup-close:hover {{ background: #e0e0e0; color: #333; }}
         .add-comment-popup textarea {{
             width: 100%;
             height: 100px;
@@ -253,6 +271,7 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
     <div class="selection-tooltip" id="selectionTooltip">+ Add Comment</div>
 
     <div class="add-comment-popup" id="addCommentPopup">
+        <button class="popup-close" onclick="cancelAddComment()" title="Close">✕</button>
         <textarea id="newCommentText" placeholder="Write your comment..."></textarea>
         <div class="popup-actions">
             <button class="btn btn-secondary" onclick="cancelAddComment()">Cancel</button>
@@ -477,6 +496,15 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
                 }} else {{
                     handleSubmit();
                 }}
+            }}
+        }});
+
+        // Click outside to close popup
+        document.addEventListener('click', (e) => {{
+            if (addCommentPopup.style.display === 'block' &&
+                !addCommentPopup.contains(e.target) &&
+                !selectionTooltip.contains(e.target)) {{
+                cancelAddComment();
             }}
         }});
 
