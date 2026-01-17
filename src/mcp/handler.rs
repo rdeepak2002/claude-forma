@@ -138,7 +138,7 @@ async fn handle_request(request: JsonRpcRequest) -> JsonRpcResponse {
                     "tools": [
                         {
                             "name": "show_user_interface",
-                            "description": "Display an interactive HTML interface to get user input. Use template='plan_editor' for plan review with Google Docs-style commenting, or template='custom' with custom_html for any other UI. IMPORTANT for custom template: Do NOT include submit/cancel buttons - they are automatically provided by the wrapper. Use standard HTML form elements (input, select, textarea) with name attributes; form data is auto-collected on submit.",
+                            "description": "Display an interactive HTML interface to get user input. Use template='plan_editor' for plan review with Google Docs-style commenting, or template='custom' with custom_html for any custom UI. For custom template: You have FULL control - use any HTML, CSS, inline styles, and JavaScript. Call claudeFormaSubmit(data) to return data to Claude, or claudeFormaCancel() to cancel. Create beautiful, interactive UIs with animations, custom styling, and rich interactions.",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -167,7 +167,7 @@ async fn handle_request(request: JsonRpcRequest) -> JsonRpcResponse {
                                     },
                                     "custom_html": {
                                         "type": "string",
-                                        "description": "Custom HTML content (required when template='custom'). Do NOT include submit/cancel buttons - they are provided automatically. Use form elements with name attributes."
+                                        "description": "Full HTML content with complete control - include <style>, <script>, any elements. Call claudeFormaSubmit(data) to return JSON data, claudeFormaCancel() to cancel. Create rich interactive UIs!"
                                     },
                                     "timeout_seconds": {
                                         "type": "integer",
