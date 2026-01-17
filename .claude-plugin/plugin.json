@@ -1,0 +1,9 @@
+{
+  "name": "claude-forma",
+  "version": "0.1.0",
+  "description": "Rich HTML form interface for Claude Code - enables plan editing with comments and custom HTML UIs",
+  "author": "Deepak Ramalingam",
+  "keywords": ["ui", "forms", "plan-editor", "comments", "html"],
+  "license": "MIT",
+  "platforms": ["darwin"]
+}

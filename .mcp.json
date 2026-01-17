@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "claude-forma": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/run.sh",
+      "args": [],
+      "env": {}
+    }
+  }
+}
