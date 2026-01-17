@@ -2,6 +2,12 @@
 
 A Claude Code plugin that enables Claude to display interactive HTML interfaces to gather user input. Perfect for plan reviews with Google Docs-style commenting, custom forms, flight booking interfaces, and more.
 
+## Demo
+
+[![Claude-Forma Demo](https://img.youtube.com/vi/S8dOuNDtHM0/maxresdefault.jpg)](https://youtu.be/S8dOuNDtHM0)
+
+*Click the image above to watch the demo video*
+
 ## Features
 
 - **Plan Editor Template**: Display plans with Google Docs-style inline commenting
