@@ -16,7 +16,10 @@
       "Bash(./target/release/claude-forma:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push)"
+      "Bash(git push)",
+      "Bash(gh pr create --title \"Add MCP server with show_user_interface tool\" --body \"$\\(cat <<''EOF''\n## Summary\n\nImplements a Claude Code plugin that displays interactive HTML interfaces for gathering user input:\n\n- **Plan Editor Template**: Google Docs-style plan review with inline commenting\n  - Text selection triggers comment popup\n  - Comments sidebar with resolve/delete actions\n  - \"Approve Plan\" button for quick approval\n  \n- **Custom HTML Template**: Full control for Claude to generate any UI\n  - Complete HTML, CSS, and JavaScript support\n  - No sanitization - create rich, interactive experiences\n  - Helper functions: `claudeFormaSubmit\\(data\\)` and `claudeFormaCancel\\(\\)`\n\n- **MCP Integration**: JSON-RPC protocol over stdio\n- **Window Management**: Captures current window and restores focus after submission \\(macOS\\)\n\n## Demo\n\n[![Demo Video]\\(https://img.youtube.com/vi/S8dOuNDtHM0/maxresdefault.jpg\\)]\\(https://youtu.be/S8dOuNDtHM0\\)\n\n## Test plan\n\n- [x] Build with `cargo build --release`\n- [x] Test MCP server responds to `initialize` and `tools/list`\n- [x] Test plan_editor template with commenting\n- [x] Test custom HTML template with full JS/CSS control\n- [x] Verify window focus restoration\n\n---\nGenerated with [Claude Code]\\(https://claude.ai/code\\)\nEOF\n\\)\")",
+      "Bash(gh pr merge:*)",
+      "Bash(git stash:*)"
     ]
   },
   "hooks": {

@@ -4,7 +4,7 @@ A Claude Code plugin that enables Claude to display interactive HTML interfaces 
 
 ## Demo
 
-[![Claude-Forma Demo](https://img.youtube.com/vi/S8dOuNDtHM0/maxresdefault.jpg)](https://youtu.be/S8dOuNDtHM0)
+[![Claude-Forma Demo](https://img.youtube.com/vi/S8dOuNDtHM0/hqdefault.jpg)](https://youtu.be/S8dOuNDtHM0)
 
 *Click the image above to watch the demo video*
 
