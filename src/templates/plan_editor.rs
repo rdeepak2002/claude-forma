@@ -338,8 +338,19 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
                         range: range.cloneRange()
                     }};
 
-                    selectionTooltip.style.left = `${{rect.left + rect.width/2 - 60}}px`;
-                    selectionTooltip.style.top = `${{rect.bottom + 8}}px`;
+                    // Position tooltip, keeping it within viewport
+                    let tooltipLeft = rect.left + rect.width/2 - 60;
+                    let tooltipTop = rect.bottom + 8;
+
+                    // If tooltip would go off bottom, show it above the selection
+                    if (tooltipTop + 40 > window.innerHeight) {{
+                        tooltipTop = rect.top - 44;
+                    }}
+                    // Keep within horizontal bounds
+                    tooltipLeft = Math.max(10, Math.min(tooltipLeft, window.innerWidth - 130));
+
+                    selectionTooltip.style.left = `${{tooltipLeft}}px`;
+                    selectionTooltip.style.top = `${{tooltipTop}}px`;
                     selectionTooltip.style.display = 'block';
                 }} else if (!selectionTooltip.contains(e.target) && !addCommentPopup.contains(e.target)) {{
                     selectionTooltip.style.display = 'none';
@@ -350,8 +361,24 @@ pub fn generate_html(title: &str, plan_content: &str, existing_comments: &[Comme
         selectionTooltip.addEventListener('click', () => {{
             if (pendingSelection) {{
                 const rect = selectionTooltip.getBoundingClientRect();
-                addCommentPopup.style.left = `${{Math.min(rect.left, window.innerWidth - 320)}}px`;
-                addCommentPopup.style.top = `${{rect.bottom + 8}}px`;
+                const popupHeight = 180; // approximate height of popup
+                const popupWidth = 300;
+
+                let popupLeft = Math.min(rect.left, window.innerWidth - popupWidth - 20);
+                popupLeft = Math.max(10, popupLeft);
+
+                let popupTop = rect.bottom + 8;
+                // If popup would go off bottom, show it above the tooltip
+                if (popupTop + popupHeight > window.innerHeight) {{
+                    popupTop = rect.top - popupHeight - 8;
+                    // If still off screen (at top), just position at top with some margin
+                    if (popupTop < 10) {{
+                        popupTop = 10;
+                    }}
+                }}
+
+                addCommentPopup.style.left = `${{popupLeft}}px`;
+                addCommentPopup.style.top = `${{popupTop}}px`;
                 addCommentPopup.style.display = 'block';
                 newCommentText.value = '';
                 newCommentText.focus();
