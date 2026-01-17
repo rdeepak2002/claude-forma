@@ -8,11 +8,14 @@ A Claude Code plugin that enables Claude to display interactive HTML interfaces 
   - Text selection triggers "Add Comment" tooltip
   - Comments sidebar with resolve/delete actions
   - Editable plan content
+  - "Approve Plan" button for quick approval
   - Keyboard shortcuts (Cmd+Enter to submit, Escape to cancel)
 
-- **Custom HTML Template**: Claude can generate any HTML interface
-  - Sanitized for security (using ammonia crate)
-  - Helper functions for submit/cancel actions
+- **Custom HTML Template**: Claude has **full control** to generate any UI
+  - Complete HTML, CSS, and JavaScript support
+  - No sanitization - create rich, interactive experiences
+  - Animations, transitions, custom styling
+  - Helper functions: `claudeFormaSubmit(data)` and `claudeFormaCancel()`
 
 - **Automatic Window Focus**: Captures the current window before showing UI and restores focus after submission
 
@@ -91,6 +94,7 @@ The project includes plugin configuration files:
   "cancelled": false,
   "timed_out": false,
   "response_data": {
+    "approved": true,
     "edited_content": "Modified plan content...",
     "comments": [
       {
@@ -109,6 +113,11 @@ The project includes plugin configuration files:
   }
 }
 ```
+
+- `approved`: Set to `true` when user clicks "Approve Plan" (plan_editor only)
+- `edited_content`: The potentially modified plan text (plan_editor only)
+- `comments`: Array of comments with `is_new` flag for new ones (plan_editor only)
+- `custom_response`: JSON data passed to `claudeFormaSubmit()` (custom only)
 
 ## Usage Examples
 
@@ -146,14 +155,51 @@ Claude will call `show_user_interface` with:
 
 ## Custom HTML API
 
-When using the `custom` template, your HTML has access to these helper functions:
+When using the `custom` template, Claude has **full control** over the HTML. No sanitization is applied - use any HTML, CSS, and JavaScript.
+
+### Helper Functions
 
 ```javascript
-// Submit data back to Claude
-claudeFormaSubmit({ key: "value" });
+// Submit data back to Claude (pass any JSON-serializable data)
+claudeFormaSubmit({ key: "value", selections: [1, 2, 3] });
 
 // Cancel the interaction
 claudeFormaCancel();
+```
+
+### Keyboard Shortcuts
+- `Escape` - Cancel the interaction
+
+### Example: Rich Interactive UI
+
+```html
+<style>
+  .card {
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  }
+  .card.selected { border: 3px solid #667eea; }
+</style>
+
+<div class="card" onclick="selectOption(1)">Option 1</div>
+<div class="card" onclick="selectOption(2)">Option 2</div>
+<button onclick="claudeFormaSubmit({choice: selectedOption})">Confirm</button>
+
+<script>
+  let selectedOption = null;
+  function selectOption(n) {
+    selectedOption = n;
+    document.querySelectorAll('.card').forEach((c, i) =>
+      c.classList.toggle('selected', i + 1 === n)
+    );
+  }
+</script>
 ```
 
 ## Development
@@ -189,7 +235,7 @@ claude-forma/
 │   └── templates/
 │       ├── mod.rs
 │       ├── plan_editor.rs   # Plan editor HTML
-│       └── sanitizer.rs     # Custom HTML sanitization
+│       └── sanitizer.rs     # Custom HTML wrapper (no sanitization)
 ├── Cargo.toml
 └── README.md
 ```
